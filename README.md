@@ -65,6 +65,7 @@ Shadow agent: a 1 BTC paper account on live prices and live funding, fixed 20% h
 * On 12-06 the effective hedge ratio reached 30.7% and the rebalancing rule bought back 54 contracts at $43,262.7, realising +0.0548 BTC. It fired by rule at what turned out to be the trough, not by forecast.
 * Behind holding in the rise, ahead in the fall — the insurance shape the research predicted. One drawdown confirms the mechanics, not an edge, and the account still lost 41% of its USD value peak to trough.
 * Testnet (Binance demo account, 0.01 BTC, 1 contract, from 09-20): peak → trough −44.14% vs BTC −49.95% (0.88×; one contract is a smaller hedge). It exists to exercise the real signed API, user stream and exchange-id paths.
+* From December 2026 a second paper account runs the V1 regime rule, unchanged, next to the fixed hedge: the out-of-sample check the V1 conclusion reserved for data after 2026-09. The comparison rules are fixed in advance — [docs/operations_runbook.md](docs/operations_runbook.md) §2.1.
 
 ## 4. System architecture
 
@@ -83,7 +84,7 @@ flowchart LR
 * **SAFE_HOLD**: conditions that clear on their own within minutes (clock offset, a dropped stream, a transient exchange outage) block only that cycle and retry 10 minutes later; the halt latches only after 3 consecutive days. Only a human can release it.
 * **Orders**: written to the database before they are sent, with a unique client order id to prevent duplicates. If a response is lost, the order is recovered by querying the exchange with that id.
 * **Live-trading gate (all required, off by default)**: `BIQ_ENABLE_LIVE_TRADING=true` · `live.live_trading_enabled: true` · `--confirm-live` · acknowledgement matched three ways · API key/permissions · time sync · position match · no unknown orders · hedge-ratio cap · healthy prices · contract-spec check · one-way mode · small-size cap.
-* **Quality**: 260 tests (unit · integration · simulation), mypy strict, ruff. Every failure was fixed only after a regression test reproduced it.
+* **Quality**: 271 tests (unit · integration · simulation), mypy strict, ruff. Every failure was fixed only after a regression test reproduced it.
 
 ```
 src/btc_inventory_quant/{config,domain,data,indicators,strategy,backtest,exchange,execution,risk,monitoring,storage,runtime,cli}
@@ -116,7 +117,7 @@ brew install python@3.12                                        # only if missin
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env                                            # keys live only in .env (never commit it)
-python -m pytest -q                                             # 260 tests (unit / integration / simulation)
+python -m pytest -q                                             # 271 tests (unit / integration / simulation)
 ```
 Always-on (macOS): `bash scripts/install_agent.sh shadow` / `bash scripts/install_agent.sh testnet` — checks the configuration, installs one launchd agent per mode and wraps it in `caffeinate -s` to keep the machine awake (`install_shadow_agent.sh` is an alias for shadow). Telegram alerts: `bash scripts/setup_telegram.sh`.
 

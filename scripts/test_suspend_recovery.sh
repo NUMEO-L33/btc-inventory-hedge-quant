@@ -25,7 +25,8 @@ for p in $(pgrep -f "btc_inventory_quant" 2>/dev/null); do
   args=$(ps -o args= -p "$p" 2>/dev/null)
   case "$args" in
     *caffeinate*) : ;;                       # skip the wrapper
-    *btc_inventory_quant*) PID="$p"; break ;;
+    # the fixed-hedge shadow agent only: testnet and shadow-regime run the same module
+    *"btc_inventory_quant shadow --config configs/shadow.yaml"*) PID="$p"; break ;;
   esac
 done
 [[ -n "$PID" ]] || {

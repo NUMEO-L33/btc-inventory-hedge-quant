@@ -101,6 +101,26 @@ Week 2 (09-11 ~ 09-20) brought 2 bugs in the recovery path (same document, §7�
 The observation clock restarts from the recovery point (09-20). In week 3 (09-27~30), testnet caught 3 bugs in the real-account path
 (income query, clock-skew latch, listenKey expiry — `incident_2026-09-30_testnet_clock_listenkey.md`); shadow ran incident-free.
 
+### 2.1 Second shadow account: the regime rule next to the fixed hedge (from December 2026)
+
+`configs/shadow-regime.yaml` runs `regime_hedge_v1` — the V1 rule with the research parameters, untouched — as a separate paper
+account on the same live data. It exists because the V1 conclusion allowed the rule back only on data after 2026-09
+(`docs/strategy_spec.md` §5); this account produces that data.
+
+```bash
+bash scripts/install_agent.sh shadow-regime                 # install and start (paper, no keys)
+.venv/bin/python -m btc_inventory_quant status --config configs/shadow-regime.yaml
+tail -f state/shadow-regime.log
+bash scripts/install_agent.sh shadow-regime --uninstall     # stop
+```
+
+* Own database (`state/shadow-regime.sqlite3`), log, metrics file (`state/metrics_shadow-regime.json`) and alert label
+  (`[shadow-regime]`). The fixed 20% agent is not touched.
+* The comparison is fixed in advance (config header): same start date, final BTC count, USD maximum drawdown, fees, trades. The
+  regime rule counts as better only with more BTC **and** no deeper drawdown, and no verdict is drawn before 12 months that include
+  both a rise and a fall of at least 20%.
+* Do not tune its parameters. A changed parameter is a new strategy and restarts the comparison.
+
 ## 3. Testnet (demo)
 
 1. Issue an API key in Binance Demo Trading (official FAQ procedure; whether it applies to the COIN-M demo is PARTIAL → confirm from the first run's report).

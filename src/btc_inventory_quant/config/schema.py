@@ -274,6 +274,10 @@ class MonitoringConfig(StrictModel):
     alert_channels: tuple[AlertChannel, ...] = (AlertChannel.LOG,)
     metrics_snapshot_interval_seconds: int = Field(60, ge=5)
     heartbeat_interval_seconds: int = Field(300, ge=10)
+    # Labels alerts ("[name] ...") and the metrics file (state/metrics_<name>.json). Defaults to the
+    # mode, which is enough while one agent runs per mode; a second agent in the same mode (for
+    # example a parallel paper account with another strategy) needs its own name.
+    agent_name: str | None = Field(None, pattern=r"^[a-z0-9][a-z0-9-]{0,39}$")
 
 
 class LiveConfig(StrictModel):
@@ -297,6 +301,11 @@ class AppConfig(StrictModel):
     storage: StorageConfig = StorageConfig()
     monitoring: MonitoringConfig = MonitoringConfig()
     live: LiveConfig = LiveConfig()
+
+    @property
+    def agent_label(self) -> str:
+        """Name this run reports under: monitoring.agent_name, or the mode when it is not set."""
+        return self.monitoring.agent_name or self.mode.value
 
     @model_validator(mode="after")
     def _mode_consistency(self) -> AppConfig:

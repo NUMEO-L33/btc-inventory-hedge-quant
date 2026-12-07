@@ -207,7 +207,7 @@ class Trader:
         self.started = True
         self.alerter.notify(
             "system_start",
-            f"{self.config.mode.value} started (orders_allowed={self.orders_allowed})",
+            f"{self.config.agent_label} started (orders_allowed={self.orders_allowed})",
             payload=report,
         )
         return report
@@ -217,7 +217,7 @@ class Trader:
             self.streams.stop()
         self._save_portfolio()
         self.metrics.persist()
-        self.alerter.notify("system_stop", f"{self.config.mode.value} stopped")
+        self.alerter.notify("system_stop", f"{self.config.agent_label} stopped")
 
     # ------------------------------------------------------------------ cycle
     def cycle(self, now: datetime | None = None) -> CycleResult:

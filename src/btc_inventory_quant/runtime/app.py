@@ -110,6 +110,11 @@ def build_exchange(config: AppConfig, settings: Settings, mode: RunMode) -> Exch
     )
 
 
+def metrics_path(config: AppConfig) -> Path:
+    """One metrics file per agent, so two agents in the same mode never overwrite each other."""
+    return Path("state") / f"metrics_{config.agent_label}.json"
+
+
 def build_components(
     config: AppConfig, settings: Settings, mode: RunMode, exchange: ExchangeAdapter | None = None
 ) -> Components:
@@ -123,7 +128,7 @@ def build_components(
         settings,
         tuple(c.value for c in config.monitoring.alert_channels),
         recorder=_recorder(db),
-        source=config.mode.value,
+        source=config.agent_label,
     )
     kill_switch = KillSwitch(db, alerter)
     streams = build_streams(config, exchange)
@@ -160,7 +165,7 @@ def build_components(
         expected_margin_type=config.exchange.expected_margin_type,
         expected_leverage=config.exchange.expected_leverage,
     )
-    metrics = MetricsRegistry(db, file_path=Path("state") / f"metrics_{mode.value}.json")
+    metrics = MetricsRegistry(db, file_path=metrics_path(config))
     return Components(
         config,
         settings,
@@ -352,7 +357,7 @@ def ops_command(
         settings,
         tuple(c.value for c in config.monitoring.alert_channels),
         recorder=_recorder(db),
-        source=config.mode.value,
+        source=config.agent_label,
     )
     ks = KillSwitch(db, alerter)
     if command == "status":
