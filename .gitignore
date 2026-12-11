@@ -34,6 +34,7 @@ reports/*/
 !reports/v3_static_ratio/
 !reports/v4_control_arms/
 !reports/v5_sample_extension/
+!reports/live_review_2026-12/
 
 # data (verified raw snapshots are committed for reproducibility: raw, raw_new, raw_usdtm)
 data/processed/

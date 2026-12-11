@@ -14,7 +14,7 @@ Research (backtests and statistical tests), the execution engine and unattended 
 | **Research verdict** | Five research rounds (V1–V5), verdict criteria fixed before the results: **no timing edge**, no optimal static ratio, and the crash sample could not be extended. What remains is drawdown reduction and funding carry (about 1.1% a year at a 20% hedge) |
 | **Choice** | **A fixed 20% hedge** — not to maximise return. Across all 14 start-date windows, 10–20% is the band where the final BTC count does not depend heavily on the start date (best/worst 1.26× at 10%, 1.69× at 20%; 9.91× at an 85% hedge), and 20% is the most insurance inside that band |
 | **Operation** | Running unattended as macOS daemons since 2026-09 — Shadow (a 1 BTC paper account on live prices and live funding) + Testnet (Binance demo account, real signed API) |
-| **Live results** | Paper, 09-11 → 11-12: while BTC moved **−4.3%**, the portfolio moved **−3.2%**; BTC holdings **+1.1%**; **+$826** vs HODL; maximum drawdown −12.1% (HODL −14.9%) |
+| **Live results** | Paper. Through a **50% BTC drawdown** (10-05 → 12-06) the account fell **40.7%** (0.82× BTC) and its BTC holdings grew **18.4%**. Whole run 09-11 → 12-11: BTC −39.3%, account −30.7%, BTC holdings **+14.1%**, **+$6,626** vs holding 1 BTC; maximum drawdown −40.7% (holding −49.9%) |
 | **Limits** | With only 1–2 crashes in the sample, the expected value of the protection cannot be tested statistically. Live-account fees and fills are unverified. No profit is guaranteed |
 
 ## 1. How the hedge works
@@ -25,7 +25,7 @@ $$V(P) = E_0 \left[ (1-h)\,\frac{P}{P_0} + h \right]$$
 
 so USD exposure shrinks **linearly** to $(1-h)$× (0.8× at $h = 20\%$). Over the same moves, the BTC quantity grows in falling markets and shrinks in rising ones — the cost of the hedge is giving up part of the upside. The short collects funding during the long stretches when the funding rate is positive. Contract math (P&L, average price, fees, funding, liquidation): [docs/inverse_math.md](docs/inverse_math.md).
 
-Confirmed in live operation: from 10-18, BTC −9.06% while the portfolio moved −7.21% — the designed 0.8×.
+Confirmed in live operation: from the 10-05 peak to the 12-06 trough, BTC −49.95% while the paper account moved −40.74% (0.82×) — [live review](docs/live_review_2026-12_drawdown.md).
 
 ## 2. Research results (2021-03-10 → 2026-09-01, real data, costs and funding included)
 
@@ -50,19 +50,21 @@ The full-period results that make static hedging look better than HODL depend he
 * **Correction (2026-09-11)**: V3's argument that "10–20% is the band that passes every robustness check" was **withdrawn** once it turned out that the PASS condition was a function of the single 2022 crash. 20% stays, on a rationale that uses all 14 start-date windows instead: it is the top of the 10–20% band where the outcome does not depend heavily on the start date — V3 §10.
 * **Methodology**: 2,214 daily candles and 6,640 funding settlements (2020-08 → 2026-09, per-page SHA-256 manifest). Decisions use closed candles and fill at the **next candle's open** with slippage and taker fees (same-candle fills are forbidden by a test). 60/20/20 split, 7-fold walk-forward, 14 start-date windows — [docs/backtest_methodology.md](docs/backtest_methodology.md).
 
-## 3. Live results (paper trading, as of 2026-11-12)
+## 3. Live results (paper trading, as of 2026-12-11)
 
-Shadow agent: a 1 BTC paper account on live prices and live funding, fixed 20% hedge (154 contracts short). No real orders are sent.
+Shadow agent: a 1 BTC paper account on live prices and live funding, fixed 20% hedge (154 contracts short, 100 after the 12-06 rebalance). No real orders are sent. Measured at the daily decision points; "vs holding" compares with keeping the window's starting BTC unhedged. Full review: [docs/live_review_2026-12_drawdown.md](docs/live_review_2026-12_drawdown.md).
 
-| Period | BTC price | Portfolio USD | BTC holdings | vs HODL (cumulative) |
-|---|---|---|---|---|
-| 09-11 → 10-18 (rising) | +5.26% | +4.31% | −0.90% | −$735 |
-| 10-18 → 11-12 (falling) | −9.06% | −7.21% | +2.04% | +$826 |
-| **09-11 → 11-12 (total)** | **−4.28%** | **−3.21%** | **+1.12%** | **+$826** |
+| Period | BTC price | Account USD | Exposure | BTC holdings | vs holding |
+|---|---|---|---|---|---|
+| 09-11 → 10-05 (rising, to the peak) | +11.89% | +9.57% | 0.81× | −2.07% | −$1,789 |
+| **10-05 → 12-06 (peak → trough)** | **−49.95%** | **−40.74%** | **0.82×** | **+18.40%** | **+$7,793** |
+| 12-03 → 12-06 (steepest 3 days) | −26.71% | −20.15% | 0.75× | +8.94% | +$4,114 |
+| **09-11 → 12-11 (whole run)** | **−39.28%** | **−30.70%** | **0.78×** | **+14.13%** | **+$6,626** |
 
-* Maximum drawdown (daily) −12.06% vs HODL −14.93%. Funding income +0.00247 BTC (about 1.5% annualised), fees −0.0001 BTC.
-* Behind HODL in the rising stretch, ahead in the falling one — the insurance shape the research predicted. 61 days is not evidence of an edge.
-* Testnet (Binance demo account, 0.01 BTC, from 09-20): same direction (portfolio −6.9% vs HODL −8.0%). It exists to exercise the real signed API, user stream and exchange-id paths.
+* Maximum drawdown (daily) −40.74% vs holding −49.95%. Funding +0.00293 BTC (1.17% annualised), commissions −0.00016 BTC.
+* On 12-06 the effective hedge ratio reached 30.7% and the rebalancing rule bought back 54 contracts at $43,262.7, realising +0.0548 BTC. It fired by rule at what turned out to be the trough, not by forecast.
+* Behind holding in the rise, ahead in the fall — the insurance shape the research predicted. One drawdown confirms the mechanics, not an edge, and the account still lost 41% of its USD value peak to trough.
+* Testnet (Binance demo account, 0.01 BTC, 1 contract, from 09-20): peak → trough −44.14% vs BTC −49.95% (0.88×; one contract is a smaller hedge). It exists to exercise the real signed API, user stream and exchange-id paths.
 
 ## 4. System architecture
 
@@ -81,7 +83,7 @@ flowchart LR
 * **SAFE_HOLD**: conditions that clear on their own within minutes (clock offset, a dropped stream, a transient exchange outage) block only that cycle and retry 10 minutes later; the halt latches only after 3 consecutive days. Only a human can release it.
 * **Orders**: written to the database before they are sent, with a unique client order id to prevent duplicates. If a response is lost, the order is recovered by querying the exchange with that id.
 * **Live-trading gate (all required, off by default)**: `BIQ_ENABLE_LIVE_TRADING=true` · `live.live_trading_enabled: true` · `--confirm-live` · acknowledgement matched three ways · API key/permissions · time sync · position match · no unknown orders · hedge-ratio cap · healthy prices · contract-spec check · one-way mode · small-size cap.
-* **Quality**: 256 tests (unit · integration · simulation), mypy strict, ruff. Every failure was fixed only after a regression test reproduced it.
+* **Quality**: 260 tests (unit · integration · simulation), mypy strict, ruff. Every failure was fixed only after a regression test reproduced it.
 
 ```
 src/btc_inventory_quant/{config,domain,data,indicators,strategy,backtest,exchange,execution,risk,monitoring,storage,runtime,cli}
@@ -114,7 +116,7 @@ brew install python@3.12                                        # only if missin
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env                                            # keys live only in .env (never commit it)
-python -m pytest -q                                             # 256 tests (unit / integration / simulation)
+python -m pytest -q                                             # 260 tests (unit / integration / simulation)
 ```
 Always-on (macOS): `bash scripts/install_agent.sh shadow` / `bash scripts/install_agent.sh testnet` — checks the configuration, installs one launchd agent per mode and wraps it in `caffeinate -s` to keep the machine awake (`install_shadow_agent.sh` is an alias for shadow). Telegram alerts: `bash scripts/setup_telegram.sh`.
 
@@ -179,6 +181,7 @@ Operational commands: `status`, `reconcile`, `verify-funding`, `safe-hold [--rel
 | [docs/incident_2026-09-05_stream_silence.md](docs/incident_2026-09-05_stream_silence.md) | Incident — how a dead socket latched SAFE_HOLD for 6 days, 3 causes, fixes, field verification |
 | [docs/incident_2026-09-16_paper_income_ids.md](docs/incident_2026-09-16_paper_income_ids.md) | Incident — funding lost to paper-exchange id collisions, ledger repair |
 | [docs/incident_2026-09-30_testnet_clock_listenkey.md](docs/incident_2026-09-30_testnet_clock_listenkey.md) | Incident — clock-guard latch, expired listenKey, ledger/wallet split, verdict on the 00:05 clock offset |
+| [docs/live_review_2026-12_drawdown.md](docs/live_review_2026-12_drawdown.md) | Live review — the 2026-10 → 12 drawdown on the paper and demo accounts: exposure, BTC count, the first rebalance, operations |
 | [docs/requirements_audit.md](docs/requirements_audit.md) | 21 requirement sections → implementation/test traceability matrix, post-audit additions |
 
 ## 10. Known limits and unverified items

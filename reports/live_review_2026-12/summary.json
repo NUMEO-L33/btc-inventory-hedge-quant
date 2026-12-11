@@ -1,0 +1,208 @@
+{
+  "shadow": {
+    "database": "state/shadow.sqlite3",
+    "decision_points": 87,
+    "first": "2026-09-11",
+    "latest": "2026-12-11",
+    "windows": {
+      "start_to_peak": {
+        "start": "2026-09-11",
+        "end": "2026-10-05",
+        "btc_price_start": 77212.2,
+        "btc_price_end": 86394.0,
+        "btc_return": 0.11891644066611229,
+        "portfolio_return": 0.09574774289486077,
+        "exposure": 0.8051682539313176,
+        "btc_count_start": 1.0,
+        "btc_count_end": 0.9792936300431344,
+        "btc_count_change": -0.02070636995686559,
+        "portfolio_usd_end": 84605.09387394656,
+        "vs_holding_usd": -1788.9061260534363
+      },
+      "peak_to_trough": {
+        "start": "2026-10-05",
+        "end": "2026-12-06",
+        "btc_price_start": 86394.0,
+        "btc_price_end": 43241.0,
+        "btc_return": -0.4994907053730583,
+        "portfolio_return": -0.40738327542343533,
+        "exposure": 0.8155973095018254,
+        "btc_count_start": 0.9792936300431344,
+        "btc_count_end": 1.1595105019326795,
+        "btc_count_change": 0.1840274115554159,
+        "portfolio_usd_end": 50138.39361407099,
+        "vs_holding_usd": 7792.757757375817
+      },
+      "steepest_3_days": {
+        "start": "2026-12-03",
+        "end": "2026-12-06",
+        "btc_price_start": 58996.34394034,
+        "btc_price_end": 43241.0,
+        "btc_return": -0.2670562765088049,
+        "portfolio_return": -0.20154004966668781,
+        "exposure": 0.7546725817546661,
+        "btc_count_start": 1.064368907117903,
+        "btc_count_end": 1.1595105019326795,
+        "btc_count_change": 0.08938779983004275,
+        "portfolio_usd_end": 50138.39361407099,
+        "vs_holding_usd": 4114.0177013857465
+      },
+      "trough_to_latest": {
+        "start": "2026-12-06",
+        "end": "2026-12-11",
+        "btc_price_start": 43241.0,
+        "btc_price_end": 46884.7,
+        "btc_return": 0.0842649337434378,
+        "portfolio_return": 0.06726936643604176,
+        "exposure": 0.7983079490794759,
+        "btc_count_start": 1.1595105019326795,
+        "btc_count_end": 1.141335480158995,
+        "btc_count_change": -0.015674736661194677,
+        "portfolio_usd_end": 53511.171586610435,
+        "vs_holding_usd": -852.1304433526602
+      },
+      "start_to_latest": {
+        "start": "2026-09-11",
+        "end": "2026-12-11",
+        "btc_price_start": 77212.2,
+        "btc_price_end": 46884.7,
+        "btc_return": -0.3927811926094581,
+        "portfolio_return": -0.3069596309053435,
+        "exposure": 0.7815028740710432,
+        "btc_count_start": 1.0,
+        "btc_count_end": 1.141335480158995,
+        "btc_count_change": 0.141335480158995,
+        "portfolio_usd_end": 53511.171586610435,
+        "vs_holding_usd": 6626.471586610438
+      }
+    },
+    "max_drawdown": {
+      "portfolio": -0.40738327542343533,
+      "portfolio_at": "2026-12-06",
+      "holding": -0.4994907053730583,
+      "holding_at": "2026-12-06"
+    },
+    "effective_ratio": {
+      "min": 0.0,
+      "max": 0.3071498484482378,
+      "latest": 0.18687686521336042
+    },
+    "ledger_btc_total": {
+      "OPENING_BALANCE": 1.0,
+      "COMMISSION": -0.00016218460155708068,
+      "FUNDING_FEE": 0.002928923474951919,
+      "REALIZED_PNL": 0.05484663383843845
+    },
+    "ledger_btc_peak_to_latest": {
+      "FUNDING_FEE": 0.002247313324406341,
+      "REALIZED_PNL": 0.05484663383843845,
+      "COMMISSION": -6.240941966174095e-05
+    },
+    "rebalances": [
+      {
+        "ts": "2026-12-06 00:05:02.588000",
+        "realized_btc": 0.05484663383843845,
+        "price": 43262.7,
+        "contracts": 54,
+        "note": "BUY close 54"
+      }
+    ]
+  },
+  "testnet": {
+    "database": "state/testnet.sqlite3",
+    "decision_points": 82,
+    "first": "2026-09-20",
+    "latest": "2026-12-11",
+    "windows": {
+      "start_to_peak": {
+        "start": "2026-09-20",
+        "end": "2026-10-05",
+        "btc_price_start": 80315.9,
+        "btc_price_end": 86385.9,
+        "btc_return": 0.07557656703093651,
+        "portfolio_return": 0.06662636700292679,
+        "exposure": 0.8815744035536035,
+        "btc_count_start": 0.00995517,
+        "btc_count_end": 0.00987233,
+        "btc_count_change": -0.008321304407659436,
+        "portfolio_usd_end": 852.830112147,
+        "vs_holding_usd": -7.156207955999889
+      },
+      "peak_to_trough": {
+        "start": "2026-10-05",
+        "end": "2026-12-06",
+        "btc_price_start": 86385.9,
+        "btc_price_end": 43237.4,
+        "btc_return": -0.4994854484354506,
+        "portfolio_return": -0.44135581040801797,
+        "exposure": 0.883620957908757,
+        "btc_count_start": 0.00987233,
+        "btc_count_end": 0.0110189,
+        "btc_count_change": 0.1161397562682771,
+        "portfolio_usd_end": 476.42858686,
+        "vs_holding_usd": 49.57470571799996
+      },
+      "steepest_3_days": {
+        "start": "2026-12-03",
+        "end": "2026-12-06",
+        "btc_price_start": 58997.78682985,
+        "btc_price_end": 43237.4,
+        "btc_return": -0.26713522111097254,
+        "portfolio_return": -0.22419558113056703,
+        "exposure": 0.8392587851132979,
+        "btc_count_start": 0.01040902,
+        "btc_count_end": 0.0110189,
+        "btc_count_change": 0.05859149084159698,
+        "portfolio_usd_end": 476.42858686,
+        "vs_holding_usd": 26.36962551199997
+      },
+      "trough_to_latest": {
+        "start": "2026-12-06",
+        "end": "2026-12-11",
+        "btc_price_start": 43237.4,
+        "btc_price_end": 46884.7,
+        "btc_return": 0.08435521099788601,
+        "portfolio_return": 0.06598034553967103,
+        "exposure": 0.7821727283845515,
+        "btc_count_start": 0.0110189,
+        "btc_count_end": 0.01083218,
+        "btc_count_change": -0.016945430124604033,
+        "portfolio_usd_end": 507.863509646,
+        "vs_holding_usd": -8.754311183999903
+      },
+      "start_to_latest": {
+        "start": "2026-09-20",
+        "end": "2026-12-11",
+        "btc_price_start": 80315.9,
+        "btc_price_end": 46884.7,
+        "btc_return": -0.41624634723635046,
+        "portfolio_return": -0.364820023927934,
+        "exposure": 0.8764521931547045,
+        "btc_count_start": 0.00995517,
+        "btc_count_end": 0.01083218,
+        "btc_count_change": 0.08809593407244698,
+        "portfolio_usd_end": 507.863509646,
+        "vs_holding_usd": 41.11835074700008
+      }
+    },
+    "max_drawdown": {
+      "portfolio": -0.44135581040801797,
+      "portfolio_at": "2026-12-06",
+      "holding": -0.4994854484354506,
+      "holding_at": "2026-12-06"
+    },
+    "effective_ratio": {
+      "min": 0.11725664769065199,
+      "max": 0.2098950456753035,
+      "latest": 0.19690329803317386
+    },
+    "ledger_btc_total": {
+      "OPENING_BALANCE": 0.01000517,
+      "FUNDING_FEE": -1.0789999999999986e-05
+    },
+    "ledger_btc_peak_to_latest": {
+      "FUNDING_FEE": -1.544000000000001e-05
+    },
+    "rebalances": []
+  }
+}
